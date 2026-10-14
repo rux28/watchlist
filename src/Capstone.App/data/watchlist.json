@@ -1,0 +1,12 @@
+[
+  { "id": "tt-0001", "name": "Spirited Away", "year": 2001, "genres": ["Fantasy", "Adventure"], "runtimeMinutes": 125, "status": "Finished", "rating": 9.5, "franchise": "Studio Ghibli" },
+  { "id": "tt-0002", "name": "My Neighbor Totoro", "year": 1988, "genres": ["Fantasy", "Family"], "runtimeMinutes": 86, "status": "Planned", "franchise": "Studio Ghibli" },
+  { "id": "tt-0003", "name": "The Fellowship of the Ring", "year": 2001, "genres": ["Fantasy", "Adventure"], "runtimeMinutes": 178, "status": "Finished", "rating": 9, "franchise": "The Lord of the Rings" },
+  { "id": "tt-0004", "name": "The Rings of Power", "year": 2022, "genres": ["Fantasy"], "runtimeMinutes": 65, "status": "Dropped", "rating": 4, "episodesSeen": 3, "episodesTotal": 16, "franchise": "The Lord of the Rings" },
+  { "id": "tt-0005", "name": "Loki", "year": 2021, "genres": ["Sci-Fi", "Action"], "runtimeMinutes": 50, "status": "Watching", "episodesSeen": 8, "episodesTotal": 12, "franchise": "Marvel" },
+  { "id": "tt-0006", "name": "Iron Man", "year": 2008, "genres": ["Action", "Sci-Fi"], "runtimeMinutes": 126, "status": "Finished", "rating": 8, "franchise": "Marvel" },
+  { "id": "tt-0007", "name": "One Piece", "year": 1999, "genres": ["Action", "Adventure"], "runtimeMinutes": 24, "status": "Watching", "episodesSeen": 320, "franchise": "One Piece" },
+  { "id": "tt-0008", "name": "Andor", "year": 2022, "genres": ["Sci-Fi", "Drama"], "runtimeMinutes": 45, "status": "Finished", "rating": 9, "episodesSeen": 24, "episodesTotal": 24, "franchise": "Star Wars" },
+  { "id": "tt-0009", "name": "Breaking Bad", "year": 2008, "genres": ["Crime", "Drama"], "runtimeMinutes": 47, "status": "Planned", "episodesSeen": 0, "episodesTotal": 62 },
+  { "id": "tt-0010", "name": "", "year": 2020, "status": "Planned" }
+]
