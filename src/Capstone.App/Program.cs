@@ -1,12 +1,14 @@
 using System.Text.Json;
 using Capstone.Core.Json;
 using Capstone.Core.Model;
+using Capstone.Core.Search;
 using Capstone.Core.Storage;
 using Capstone.Core.Web;
 
-// Lab 02: load the watchlist from JSON, skip what's invalid, show what's left.
-// dotnet run --project src/Capstone.App              → local file only
-// dotnet run --project src/Capstone.App -- --online  → also asks Jikan for one anime
+// Lab 02–03: load the watchlist from JSON, skip what's invalid, show what's left, search it.
+// dotnet run --project src/Capstone.App                       → local file only
+// dotnet run --project src/Capstone.App -- --search "ghibli"  → only the matches (name, genres, franchise)
+// dotnet run --project src/Capstone.App -- --online           → also asks Jikan for one anime
 
 var watchlist = new Watchlist();
 var mapper = new TitleMapper();
@@ -23,8 +25,14 @@ using (var doc = JsonDocument.Parse(File.ReadAllText(path)))
     }
 }
 
-Console.WriteLine($"{watchlist.Count} titles loaded:");
-foreach (var item in watchlist.All())
+var searchAt = Array.IndexOf(args, "--search");
+var query = searchAt >= 0 && searchAt + 1 < args.Length ? args[searchAt + 1] : "";
+var shown = ItemSearch.Find(watchlist, query);
+
+Console.WriteLine(query.Length == 0
+    ? $"{watchlist.Count} titles loaded:"
+    : $"{shown.Count} of {watchlist.Count} match \"{query}\":");
+foreach (var item in shown)
     Console.WriteLine($"  {(item as IDescribable)?.Describe() ?? item.DisplayName}");
 
 // A franchise isn't a title and isn't in the watchlist, but it is IDescribable too: same call, different type.
