@@ -43,9 +43,13 @@ public sealed class TitleMapper : IItemMapper
         return dto is null ? null : FromDto(dto);
     }
 
-    public static TitleDto ToDto(Title t) =>
-        new(t.Id, t.Name, t.Year, [.. t.Genres], t.RuntimeMinutes, t.Status, t.Rating,
-            t.Progress?.Seen, t.Progress?.Total, t.Franchise?.Name);
+    // On disk the kind is implied: a series has episodes, a film doesn't.
+    public static TitleDto ToDto(Title t)
+    {
+        var progress = (t as Series)?.Progress;
+        return new(t.Id, t.Name, t.Year, [.. t.Genres], t.RuntimeMinutes, t.Status, t.Rating,
+            progress?.Seen, progress?.Total, t.Franchise?.Name);
+    }
 
     /// <summary>Null when the DTO is missing something a title cannot exist without.</summary>
     public Title? FromDto(TitleDto dto)
@@ -68,17 +72,18 @@ public sealed class TitleMapper : IItemMapper
             return null;
         }
 
-        var title = new Title
-        {
-            Id = dto.Id,
-            Name = dto.Name,
-            Year = year,
-            Genres = dto.Genres ?? [],
-            RuntimeMinutes = dto.RuntimeMinutes,
-            Status = dto.Status ?? Status.Planned,
-            Rating = dto.Rating,
-            Progress = progress,
-        };
+        Title title = progress is null
+            ? new Movie
+            {
+                Id = dto.Id, Name = dto.Name, Year = year, Genres = dto.Genres ?? [],
+                RuntimeMinutes = dto.RuntimeMinutes, Status = dto.Status ?? Status.Planned, Rating = dto.Rating,
+            }
+            : new Series
+            {
+                Id = dto.Id, Name = dto.Name, Year = year, Genres = dto.Genres ?? [],
+                RuntimeMinutes = dto.RuntimeMinutes, Status = dto.Status ?? Status.Planned, Rating = dto.Rating,
+                Progress = progress,
+            };
 
         if (!string.IsNullOrWhiteSpace(dto.Franchise))
             title.JoinFranchise(FranchiseNamed(dto.Franchise));

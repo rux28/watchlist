@@ -32,15 +32,19 @@ public sealed partial class JikanClient(HttpClient http)
         if (year is not { } releaseYear)
             return null;
 
-        return new Title
+        var id = $"mal-{anime.MalId}";
+        var name = anime.TitleEnglish ?? anime.Title;
+        var genres = anime.Genres?.Select(g => g.Name).ToList() ?? [];
+        var runtime = ParseMinutes(anime.Duration);
+
+        if (anime.Type == "Movie")
+            return new Movie { Id = id, Name = name, Year = releaseYear, Genres = genres, RuntimeMinutes = runtime };
+
+        return new Series
         {
-            Id = $"mal-{anime.MalId}",
-            Name = anime.TitleEnglish ?? anime.Title,
-            Year = releaseYear,
-            Genres = anime.Genres?.Select(g => g.Name).ToList() ?? [],
-            RuntimeMinutes = ParseMinutes(anime.Duration),
+            Id = id, Name = name, Year = releaseYear, Genres = genres, RuntimeMinutes = runtime,
             // Jikan says null episodes while a show is still airing: progress with an unknown total.
-            Progress = anime.Type == "Movie" ? null : new Progress(0, anime.Episodes is > 0 ? anime.Episodes : null),
+            Progress = new Progress(0, anime.Episodes is > 0 ? anime.Episodes : null),
         };
     }
 
@@ -62,11 +66,23 @@ public sealed partial class JikanClient(HttpClient http)
 
     // Only the parts of Jikan's response we use. Everything else is ignored by the deserializer.
     private sealed record ApiResponse(ApiAnime? Data);
+
     private sealed record ApiAnime(
-        int MalId, string? Title, string? TitleEnglish, string? Type, int? Episodes,
-        string? Duration, int? Year, ApiAired? Aired, List<ApiNamed>? Genres);
+        int MalId,
+        string? Title,
+        string? TitleEnglish,
+        string? Type,
+        int? Episodes,
+        string? Duration,
+        int? Year,
+        ApiAired? Aired,
+        List<ApiNamed>? Genres);
+
     private sealed record ApiAired(ApiAiredProp? Prop);
+
     private sealed record ApiAiredProp(ApiDate? From);
+
     private sealed record ApiDate(int? Year);
+
     private sealed record ApiNamed(string Name);
 }

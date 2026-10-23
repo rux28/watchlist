@@ -9,12 +9,16 @@ public class ItemSearchTests
     private static Watchlist Sample()
     {
         var ghibli = new Franchise { Name = "Studio Ghibli" };
-        var spirited = new Title { Id = "tt-0001", Name = "Spirited Away", Year = 2001, Genres = ["Fantasy"] };
+        var spirited = new Movie { Id = "tt-0001", Name = "Spirited Away", Year = 2001, Genres = ["Fantasy"] };
         spirited.JoinFranchise(ghibli);
 
         var watchlist = new Watchlist();
         watchlist.Add(spirited);
-        watchlist.Add(new Title { Id = "tt-0009", Name = "Breaking Bad", Year = 2008, Genres = ["Crime", "Drama"] });
+        watchlist.Add(new Series
+        {
+            Id = "tt-0009", Name = "Breaking Bad", Year = 2008, Genres = ["Crime", "Drama"],
+            Progress = new Progress(0, 62),
+        });
         return watchlist;
     }
 

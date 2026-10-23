@@ -3,10 +3,10 @@ using SharpQuest.Contracts;
 namespace Capstone.Core.Model;
 
 /// <summary>
-/// One thing on the watchlist: a film, a series, an anime. Session 4 splits it into Movie and Series;
-/// until then a title with <see cref="Progress"/> is a series and one without is a film.
+/// One thing on the watchlist. Abstract: nobody watches "a title", they watch a <see cref="Movie"/> or a
+/// <see cref="Series"/>. What every title shares lives here; how it describes itself is up to each kind.
 /// </summary>
-public sealed class Title : IItem, IDescribable
+public abstract class Title : IItem, IDescribable
 {
     // Validation in the setter needs a backing field: the property checks, the field stores.
     private readonly string _id = "";
@@ -71,12 +71,7 @@ public sealed class Title : IItem, IDescribable
             : throw new ArgumentOutOfRangeException(nameof(Rating), value, "Rating is between 0 and 10.");
     }
 
-    /// <summary>Episodes seen and in total. Null for a film.</summary>
-    public Progress? Progress { get; set; }
-
     public Franchise? Franchise { get; private set; }
-
-    public bool IsSeries => Progress is not null;
 
     public string DisplayName => $"{Name} ({Year})";
 
@@ -88,13 +83,19 @@ public sealed class Title : IItem, IDescribable
         franchise?.Attach(this);
     }
 
-    public string Describe()
+    /// <summary>
+    /// One line about this title. Abstract: a film talks about its runtime, a series about its episodes,
+    /// and whoever calls it through a <see cref="Title"/> doesn't need to know which one it holds.
+    /// </summary>
+    public abstract string Describe();
+
+    /// <summary>The line every kind shares, with <paramref name="kindPart"/> being the part only that kind knows.</summary>
+    protected string DescribeWith(string kindPart)
     {
-        var kind = Progress is { } p ? $"series {p}" : "film";
         var genres = Genres.Count == 0 ? "" : $" · {string.Join("/", Genres)}";
         var rating = Rating is { } r ? $" · {r:0.#}/10" : " · not rated";
         var franchise = Franchise is null ? "" : $" · {Franchise.Name}";
-        return $"[{Id}] {DisplayName} · {kind} · {Status}{genres}{rating}{franchise}";
+        return $"[{Id}] {DisplayName} · {kindPart} · {Status}{genres}{rating}{franchise}";
     }
 
     public override string ToString() => Describe();

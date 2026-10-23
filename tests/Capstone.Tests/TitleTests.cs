@@ -7,7 +7,7 @@ namespace Capstone.Tests;
 // Tests over our own domain rules: the things the Lab 02 contract never checked.
 public class TitleTests
 {
-    private static Title SpiritedAway() => new() { Id = "tt-0001", Name = "Spirited Away", Year = 2001 };
+    private static Title SpiritedAway() => new Movie { Id = "tt-0001", Name = "Spirited Away", Year = 2001 };
 
     [Theory]
     [InlineData(1887)]
@@ -15,7 +15,7 @@ public class TitleTests
     [InlineData(0)]
     public void A_year_outside_1888_to_2100_is_rejected(int year)
     {
-        Assert.Throws<ArgumentOutOfRangeException>(() => new Title { Id = "x", Name = "Old film", Year = year });
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Movie { Id = "x", Name = "Old film", Year = year });
     }
 
     [Theory]
@@ -23,7 +23,7 @@ public class TitleTests
     [InlineData(2100)]
     public void A_year_on_the_boundary_is_accepted(int year)
     {
-        var title = new Title { Id = "x", Name = "Edge", Year = year };
+        var title = new Movie { Id = "x", Name = "Edge", Year = year };
 
         Assert.Equal(year, title.Year);
     }
@@ -31,7 +31,7 @@ public class TitleTests
     [Fact]
     public void A_blank_name_is_rejected()
     {
-        Assert.Throws<ArgumentException>(() => new Title { Id = "x", Name = "  ", Year = 2001 });
+        Assert.Throws<ArgumentException>(() => new Movie { Id = "x", Name = "  ", Year = 2001 });
     }
 
     [Theory]
@@ -60,7 +60,7 @@ public class TitleTests
     [Fact]
     public void Genres_are_trimmed_and_deduplicated_ignoring_case()
     {
-        var title = new Title { Id = "x", Name = "Ghibli", Year = 2001, Genres = [" Fantasy ", "fantasy", "", "Family"] };
+        var title = new Movie { Id = "x", Name = "Ghibli", Year = 2001, Genres = [" Fantasy ", "fantasy", "", "Family"] };
 
         Assert.Equal(["Fantasy", "Family"], title.Genres);
     }

@@ -22,7 +22,7 @@ public sealed class Lab02Wiring : ILab02Wiring
     public IItem CreateSample(int seed)
     {
         var (name, year, genre) = Samples[Math.Abs(seed) % Samples.Length];
-        return new Title
+        return new Movie
         {
             Id = $"tt-{seed:D4}",
             Name = name,
