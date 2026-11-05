@@ -9,6 +9,9 @@ public sealed class Series : Title
     /// <summary>Episodes seen and in total. Every series has one; a film never does.</summary>
     public required Progress Progress { get; set; }
 
+    // Multiplying nullables gives null if either is: an unknown count or an unknown length stays unknown.
+    protected override int? MinutesToFinish => Progress.Left * RuntimeMinutes;
+
     public override string Describe()
     {
         var perEpisode = RuntimeMinutes is { } minutes ? $" · {minutes} min/ep" : "";

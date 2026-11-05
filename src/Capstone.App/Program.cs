@@ -3,9 +3,10 @@ using Capstone.Core.Json;
 using Capstone.Core.Model;
 using Capstone.Core.Search;
 using Capstone.Core.Storage;
+using Capstone.Core.Tracking;
 using Capstone.Core.Web;
 
-// Lab 02–04: load the watchlist from JSON, skip what's invalid, show what's left, search it.
+// Lab 02–06: load the watchlist from JSON, skip what's invalid, show what's left, search it, count the hours.
 // dotnet run --project src/Capstone.App                       → local file only
 // dotnet run --project src/Capstone.App -- --search "ghibli"  → only the matches (name, genres, franchise)
 // dotnet run --project src/Capstone.App -- --online           → also asks Jikan for one anime
@@ -13,6 +14,12 @@ using Capstone.Core.Web;
 var watchlist = new Watchlist();
 var mapper = new TitleMapper();
 var path = Path.Combine(AppContext.BaseDirectory, "data", "watchlist.json");
+
+// Lab 06: subscribed before the load, or they would miss every title in the file.
+var hoursLeft = new HoursLeftCounter();
+var log = new ActivityLog();
+watchlist.ItemAdded += hoursLeft.OnItemAdded;
+watchlist.ItemAdded += log.OnItemAdded;
 
 using (var doc = JsonDocument.Parse(File.ReadAllText(path)))
 {
@@ -41,6 +48,22 @@ foreach (var title in shown.OfType<Title>())
 Console.WriteLine("Franchises:");
 foreach (IDescribable franchise in mapper.Franchises)
     Console.WriteLine($"  {franchise.Describe()}");
+
+// Lab 06: one event, two subscribers, two different results.
+Console.WriteLine($"Hours left: {hoursLeft.HoursLeft:0.#} ({hoursLeft.UnknownTitles} more of unknown length)");
+Console.WriteLine($"Log has {log.Lines.Count} entries, the latest:");
+foreach (var line in log.Lines.TakeLast(3))
+    Console.WriteLine($"  {line}");
+
+// Functions as parameters. TitleFilters.WithStatus's lambda remembers the status; this one writes to `films` out here.
+var films = 0;
+watchlist.ForEach(item =>
+{
+    if (item is Movie)
+        films++;
+});
+var watching = watchlist.Keep(TitleFilters.WithStatus(Status.Watching));
+Console.WriteLine($"{films} films, {watchlist.Count - films} series, {watching.Count} being watched now.");
 
 if (args.Contains("--online"))
 {

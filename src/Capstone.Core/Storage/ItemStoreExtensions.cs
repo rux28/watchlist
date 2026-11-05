@@ -34,4 +34,49 @@ public static class ItemStoreExtensions
 
         return items.Length;
     }
+
+    /// <summary>
+    /// The items <paramref name="keep"/> says yes to, in store order. It is asked once per item, right now.
+    /// Not called Where: a Watchlist is enumerable, so this would silently beat LINQ's lazy Where.
+    /// </summary>
+    public static IReadOnlyList<IItem> Keep(this IItemStore store, Func<IItem, bool> keep)
+    {
+        ArgumentNullException.ThrowIfNull(store);
+        ArgumentNullException.ThrowIfNull(keep);
+
+        var kept = new List<IItem>();
+        foreach (var item in store.All())
+        {
+            if (keep(item))
+                kept.Add(item);
+        }
+
+        return kept;
+    }
+
+    /// <summary>One string per item, in store order, each made by <paramref name="describe"/>.</summary>
+    public static IReadOnlyList<string> Map(this IItemStore store, Func<IItem, string> describe)
+    {
+        ArgumentNullException.ThrowIfNull(store);
+        ArgumentNullException.ThrowIfNull(describe);
+
+        var described = new List<string>(store.Count);
+        foreach (var item in store.All())
+            described.Add(describe(item));
+
+        return described;
+    }
+
+    /// <summary>
+    /// Runs <paramref name="action"/> on every item, in store order. It walks the snapshot All() returns,
+    /// so an action that adds to or removes from the store doesn't disturb the walk.
+    /// </summary>
+    public static void ForEach(this IItemStore store, Action<IItem> action)
+    {
+        ArgumentNullException.ThrowIfNull(store);
+        ArgumentNullException.ThrowIfNull(action);
+
+        foreach (var item in store.All())
+            action(item);
+    }
 }

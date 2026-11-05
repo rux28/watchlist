@@ -75,6 +75,15 @@ public abstract class Title : IItem, IDescribable
 
     public string DisplayName => $"{Name} ({Year})";
 
+    /// <summary>
+    /// Minutes still to watch. A finished or dropped title costs nothing more, however long it is.
+    /// Null means "nobody knows": no runtime on record, or a series still airing. That is not the same as zero.
+    /// </summary>
+    public int? MinutesLeft => Status is Status.Finished or Status.Dropped ? 0 : MinutesToFinish;
+
+    /// <summary>What finishing this title would take. Each kind knows its own arithmetic.</summary>
+    protected abstract int? MinutesToFinish { get; }
+
     /// <summary>Moves this title into a franchise, or out of every franchise with null.</summary>
     public void JoinFranchise(Franchise? franchise)
     {

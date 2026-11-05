@@ -38,7 +38,7 @@ public sealed class Lab05Wiring : ILab05Wiring
         return recent.ToList();
     }
 
-    private static Watchlist AsWatchlist(IItemStore store) =>
+    internal static Watchlist AsWatchlist(IItemStore store) =>
         store as Watchlist
         ?? throw new ArgumentException($"Expected a {nameof(Watchlist)}, got {store?.GetType().Name ?? "null"}.",
             nameof(store));

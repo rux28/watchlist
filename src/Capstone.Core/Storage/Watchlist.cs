@@ -13,6 +13,12 @@ public sealed class Watchlist : IItemStore, IEnumerable<IItem>
     private readonly List<IItem> _ordered = [];
     private readonly Dictionary<string, IItem> _byId = new(StringComparer.Ordinal);
 
+    /// <summary>
+    /// Raised once per title, after it is really on the list. The keyword matters: outsiders can only
+    /// += and -= themselves. A plain Action field would let anyone raise it or wipe everyone else's handlers.
+    /// </summary>
+    public event Action<IItem>? ItemAdded;
+
     public int Count => _ordered.Count;
 
     /// <summary>The item at this position, in the order items were added. Out of range throws.</summary>
@@ -37,6 +43,10 @@ public sealed class Watchlist : IItemStore, IEnumerable<IItem>
             throw new ArgumentException($"A title with Id '{item.Id}' is already on the watchlist.", nameof(item));
 
         _ordered.Add(item);
+
+        // Last line on purpose: a rejected Add has already thrown, and a subscriber that reads the store
+        // finds the title there. ?. because an event nobody subscribed to is null.
+        ItemAdded?.Invoke(item);
     }
 
     public IItem? FindById(string id) => _byId.GetValueOrDefault(id);
