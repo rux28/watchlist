@@ -1,12 +1,14 @@
 using System.Text.Json;
 using Capstone.Core.Json;
 using Capstone.Core.Model;
+using Capstone.Core.Queries;
 using Capstone.Core.Search;
 using Capstone.Core.Storage;
 using Capstone.Core.Tracking;
 using Capstone.Core.Web;
 
-// Lab 02–06: load the watchlist from JSON, skip what's invalid, show what's left, search it, count the hours.
+// Lab 02–07: load the watchlist from JSON, skip what's invalid, show what's left, search it, count the hours,
+// and answer five questions about it.
 // dotnet run --project src/Capstone.App                       → local file only
 // dotnet run --project src/Capstone.App -- --search "ghibli"  → only the matches (name, genres, franchise)
 // dotnet run --project src/Capstone.App -- --online           → also asks Jikan for one anime
@@ -64,6 +66,22 @@ watchlist.ForEach(item =>
 });
 var watching = watchlist.Keep(TitleFilters.WithStatus(Status.Watching));
 Console.WriteLine($"{films} films, {watchlist.Count - films} series, {watching.Count} being watched now.");
+
+// Lab 07: five questions about the list, each one a LINQ chain (see Capstone.Core/Queries).
+// The time budget: hours left, and what that is in evenings. Unknown lengths are named, not hidden.
+const double hoursPerEvening = 2.5;
+Console.WriteLine("Five questions:");
+Console.WriteLine($"  Hours left on the list: {watchlist.HoursLeft():0.#} " +
+                  $"(+{watchlist.UnknownLengthCount()} of unknown length), " +
+                  $"{watchlist.EveningsLeft(hoursPerEvening)} evenings at {hoursPerEvening}h a night");
+Console.WriteLine($"  Genre I drop most: {watchlist.MostDroppedGenre() ?? "nothing dropped yet"}");
+Console.WriteLine("  Average rating per franchise:");
+foreach (var rating in watchlist.AverageRatingByFranchise())
+    Console.WriteLine($"    {rating.Franchise}: {rating.AverageRating:0.0} ({rating.RatedTitles} rated)");
+var droppedEarly = watchlist.DroppedBeforeHalfway();
+Console.WriteLine($"  Dropped before halfway: {(droppedEarly.Count == 0 ? "none" : droppedEarly.OneLine())}");
+Console.WriteLine($"  Longest film I've finished: {watchlist.LongestFinishedFilm()?.DisplayName ?? "none yet"}");
+Console.WriteLine($"  By status: {string.Join(", ", watchlist.CountByStatus().Select(kv => $"{kv.Key} {kv.Value}"))}");
 
 if (args.Contains("--online"))
 {
