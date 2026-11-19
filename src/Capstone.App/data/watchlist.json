@@ -1,36 +1,472 @@
 [
-  { "id": "tt-0001", "name": "Spirited Away", "year": 2001, "genres": ["Fantasy", "Adventure"], "runtimeMinutes": 125, "status": "Finished", "rating": 9.5, "franchise": "Studio Ghibli" },
-  { "id": "tt-0002", "name": "My Neighbor Totoro", "year": 1988, "genres": ["Fantasy", "Family"], "runtimeMinutes": 86, "status": "Planned", "franchise": "Studio Ghibli" },
-  { "id": "tt-0003", "name": "The Fellowship of the Ring", "year": 2001, "genres": ["Fantasy", "Adventure"], "runtimeMinutes": 178, "status": "Finished", "rating": 9, "franchise": "The Lord of the Rings" },
-  { "id": "tt-0004", "name": "The Rings of Power", "year": 2022, "genres": ["Fantasy"], "runtimeMinutes": 65, "status": "Dropped", "rating": 4, "episodesSeen": 3, "episodesTotal": 16, "franchise": "The Lord of the Rings" },
-  { "id": "tt-0005", "name": "Loki", "year": 2021, "genres": ["Sci-Fi", "Action"], "runtimeMinutes": 50, "status": "Watching", "episodesSeen": 8, "episodesTotal": 12, "franchise": "Marvel" },
-  { "id": "tt-0006", "name": "Iron Man", "year": 2008, "genres": ["Action", "Sci-Fi"], "runtimeMinutes": 126, "status": "Finished", "rating": 8, "franchise": "Marvel" },
-  { "id": "tt-0007", "name": "One Piece", "year": 1999, "genres": ["Action", "Adventure"], "runtimeMinutes": 24, "status": "Watching", "episodesSeen": 320, "franchise": "One Piece" },
-  { "id": "tt-0008", "name": "Andor", "year": 2022, "genres": ["Sci-Fi", "Drama"], "runtimeMinutes": 45, "status": "Finished", "rating": 9, "episodesSeen": 24, "episodesTotal": 24, "franchise": "Star Wars" },
-  { "id": "tt-0009", "name": "Breaking Bad", "year": 2008, "genres": ["Crime", "Drama"], "runtimeMinutes": 47, "status": "Planned", "episodesSeen": 0, "episodesTotal": 62 },
-  { "id": "tt-0010", "name": "", "year": 2020, "status": "Planned" },
-  { "id": "tt-0011", "name": "Princess Mononoke", "year": 1997, "genres": ["Fantasy", "Adventure"], "runtimeMinutes": 134, "status": "Finished", "rating": 9, "franchise": "Studio Ghibli" },
-  { "id": "tt-0012", "name": "Howl's Moving Castle", "year": 2004, "genres": ["Fantasy", "Romance"], "runtimeMinutes": 119, "status": "Finished", "rating": 8.5, "franchise": "Studio Ghibli" },
-  { "id": "tt-0013", "name": "The Wind Rises", "year": 2013, "genres": ["Drama", "Romance"], "runtimeMinutes": 126, "status": "Dropped", "rating": 5, "franchise": "Studio Ghibli" },
-  { "id": "tt-0014", "name": "The Two Towers", "year": 2002, "genres": ["Fantasy", "Adventure"], "runtimeMinutes": 179, "status": "Finished", "rating": 9, "franchise": "The Lord of the Rings" },
-  { "id": "tt-0015", "name": "The Return of the King", "year": 2003, "genres": ["Fantasy", "Adventure"], "runtimeMinutes": 201, "status": "Finished", "rating": 10, "franchise": "The Lord of the Rings" },
-  { "id": "tt-0016", "name": "The Hobbit: An Unexpected Journey", "year": 2012, "genres": ["Fantasy", "Adventure"], "runtimeMinutes": 169, "status": "Dropped", "rating": 5, "franchise": "The Lord of the Rings" },
-  { "id": "tt-0017", "name": "Avengers: Endgame", "year": 2019, "genres": ["Action", "Sci-Fi"], "runtimeMinutes": 181, "status": "Planned", "franchise": "Marvel" },
-  { "id": "tt-0018", "name": "WandaVision", "year": 2021, "genres": ["Sci-Fi", "Drama"], "runtimeMinutes": 35, "status": "Finished", "rating": 8, "episodesSeen": 9, "episodesTotal": 9, "franchise": "Marvel" },
-  { "id": "tt-0019", "name": "Secret Invasion", "year": 2023, "genres": ["Action", "Drama"], "runtimeMinutes": 50, "status": "Dropped", "rating": 3, "episodesSeen": 2, "episodesTotal": 6, "franchise": "Marvel" },
-  { "id": "tt-0020", "name": "Guardians of the Galaxy", "year": 2014, "genres": ["Action", "Comedy"], "runtimeMinutes": 121, "status": "Finished", "rating": 8.5, "franchise": "Marvel" },
-  { "id": "tt-0021", "name": "The Mandalorian", "year": 2019, "genres": ["Sci-Fi", "Action"], "runtimeMinutes": 38, "status": "Watching", "episodesSeen": 16, "episodesTotal": 24, "franchise": "Star Wars" },
-  { "id": "tt-0022", "name": "Rogue One", "year": 2016, "genres": ["Sci-Fi", "Action"], "runtimeMinutes": 133, "status": "Finished", "rating": 8, "franchise": "Star Wars" },
-  { "id": "tt-0023", "name": "The Book of Boba Fett", "year": 2021, "genres": ["Sci-Fi", "Action"], "runtimeMinutes": 45, "status": "Dropped", "rating": 4, "episodesSeen": 2, "episodesTotal": 7, "franchise": "Star Wars" },
-  { "id": "tt-0024", "name": "Obi-Wan Kenobi", "year": 2022, "genres": ["Sci-Fi", "Drama"], "runtimeMinutes": 46, "status": "Dropped", "rating": 5, "episodesSeen": 4, "episodesTotal": 6, "franchise": "Star Wars" },
-  { "id": "tt-0025", "name": "One Piece Film: Red", "year": 2022, "genres": ["Action", "Music"], "runtimeMinutes": 115, "status": "Planned", "franchise": "One Piece" },
-  { "id": "tt-0026", "name": "One Piece", "year": 2023, "genres": ["Action", "Adventure"], "runtimeMinutes": 60, "status": "Finished", "rating": 7.5, "episodesSeen": 8, "episodesTotal": 8, "franchise": "One Piece" },
-  { "id": "tt-0027", "name": "Fullmetal Alchemist: Brotherhood", "year": 2009, "genres": ["Action", "Fantasy"], "runtimeMinutes": 24, "status": "Watching", "episodesSeen": 30, "episodesTotal": 64 },
-  { "id": "tt-0028", "name": "Attack on Titan", "year": 2013, "genres": ["Action", "Drama"], "runtimeMinutes": 24, "status": "Dropped", "rating": 6, "episodesSeen": 25, "episodesTotal": 87 },
-  { "id": "tt-0029", "name": "Dune", "year": 2021, "genres": ["Sci-Fi", "Adventure"], "runtimeMinutes": 155, "status": "Finished", "rating": 8.5 },
-  { "id": "tt-0030", "name": "Dune: Part Two", "year": 2024, "genres": ["Sci-Fi", "Adventure"], "runtimeMinutes": 166, "status": "Planned" },
-  { "id": "tt-0031", "name": "The Office", "year": 2005, "genres": ["Comedy"], "runtimeMinutes": 22, "status": "Dropped", "rating": 6, "episodesSeen": 40, "episodesTotal": 201 },
-  { "id": "tt-0032", "name": "Chernobyl", "year": 2019, "genres": ["Drama", "History"], "runtimeMinutes": 65, "status": "Planned", "episodesSeen": 0, "episodesTotal": 5 },
-  { "id": "tt-0033", "name": "Frieren: Beyond Journey's End", "year": 2023, "genres": ["Fantasy", "Adventure"], "runtimeMinutes": 24, "status": "Watching", "episodesSeen": 28 },
-  { "id": "tt-0034", "name": "Inception", "year": 2010, "genres": ["Sci-Fi", "Action"], "runtimeMinutes": 148, "status": "Finished", "rating": 9 }
+  {
+    "id": "tt-0001",
+    "name": "Spirited Away",
+    "year": 2001,
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "runtimeMinutes": 125,
+    "status": "Finished",
+    "rating": 9.5,
+    "franchise": "Studio Ghibli",
+    "kind": "Movie"
+  },
+  {
+    "id": "tt-0002",
+    "name": "My Neighbor Totoro",
+    "year": 1988,
+    "genres": [
+      "Fantasy",
+      "Family"
+    ],
+    "runtimeMinutes": 86,
+    "status": "Planned",
+    "franchise": "Studio Ghibli",
+    "kind": "Movie"
+  },
+  {
+    "id": "tt-0003",
+    "name": "The Fellowship of the Ring",
+    "year": 2001,
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "runtimeMinutes": 178,
+    "status": "Finished",
+    "rating": 9,
+    "franchise": "The Lord of the Rings",
+    "kind": "Movie"
+  },
+  {
+    "id": "tt-0004",
+    "name": "The Rings of Power",
+    "year": 2022,
+    "genres": [
+      "Fantasy"
+    ],
+    "runtimeMinutes": 65,
+    "status": "Dropped",
+    "rating": 4,
+    "episodesSeen": 3,
+    "episodesTotal": 16,
+    "franchise": "The Lord of the Rings",
+    "kind": "Series"
+  },
+  {
+    "id": "tt-0005",
+    "name": "Loki",
+    "year": 2021,
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "runtimeMinutes": 50,
+    "status": "Finished",
+    "episodesSeen": 12,
+    "episodesTotal": 12,
+    "franchise": "Marvel",
+    "kind": "Series"
+  },
+  {
+    "id": "tt-0006",
+    "name": "Iron Man",
+    "year": 2008,
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ],
+    "runtimeMinutes": 126,
+    "status": "Finished",
+    "rating": 8,
+    "franchise": "Marvel",
+    "kind": "Movie"
+  },
+  {
+    "id": "tt-0007",
+    "name": "One Piece",
+    "year": 1999,
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "runtimeMinutes": 24,
+    "status": "Watching",
+    "episodesSeen": 320,
+    "franchise": "One Piece",
+    "kind": "Series"
+  },
+  {
+    "id": "tt-0008",
+    "name": "Andor",
+    "year": 2022,
+    "genres": [
+      "Sci-Fi",
+      "Drama"
+    ],
+    "runtimeMinutes": 45,
+    "status": "Finished",
+    "rating": 9,
+    "episodesSeen": 24,
+    "episodesTotal": 24,
+    "franchise": "Star Wars",
+    "kind": "Series"
+  },
+  {
+    "id": "tt-0009",
+    "name": "Breaking Bad",
+    "year": 2008,
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "runtimeMinutes": 47,
+    "status": "Planned",
+    "episodesSeen": 0,
+    "episodesTotal": 62,
+    "kind": "Series"
+  },
+  {
+    "id": "tt-0011",
+    "name": "Princess Mononoke",
+    "year": 1997,
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "runtimeMinutes": 134,
+    "status": "Finished",
+    "rating": 9,
+    "franchise": "Studio Ghibli",
+    "kind": "Movie"
+  },
+  {
+    "id": "tt-0012",
+    "name": "Howl\u0027s Moving Castle",
+    "year": 2004,
+    "genres": [
+      "Fantasy",
+      "Romance"
+    ],
+    "runtimeMinutes": 119,
+    "status": "Finished",
+    "rating": 8.5,
+    "franchise": "Studio Ghibli",
+    "kind": "Movie"
+  },
+  {
+    "id": "tt-0013",
+    "name": "The Wind Rises",
+    "year": 2013,
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "runtimeMinutes": 126,
+    "status": "Dropped",
+    "rating": 5,
+    "franchise": "Studio Ghibli",
+    "kind": "Movie"
+  },
+  {
+    "id": "tt-0014",
+    "name": "The Two Towers",
+    "year": 2002,
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "runtimeMinutes": 179,
+    "status": "Finished",
+    "rating": 9,
+    "franchise": "The Lord of the Rings",
+    "kind": "Movie"
+  },
+  {
+    "id": "tt-0015",
+    "name": "The Return of the King",
+    "year": 2003,
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "runtimeMinutes": 201,
+    "status": "Finished",
+    "rating": 10,
+    "franchise": "The Lord of the Rings",
+    "kind": "Movie"
+  },
+  {
+    "id": "tt-0016",
+    "name": "The Hobbit: An Unexpected Journey",
+    "year": 2012,
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "runtimeMinutes": 169,
+    "status": "Dropped",
+    "rating": 5,
+    "franchise": "The Lord of the Rings",
+    "kind": "Movie"
+  },
+  {
+    "id": "tt-0017",
+    "name": "Avengers: Endgame",
+    "year": 2019,
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ],
+    "runtimeMinutes": 181,
+    "status": "Planned",
+    "franchise": "Marvel",
+    "kind": "Movie"
+  },
+  {
+    "id": "tt-0018",
+    "name": "WandaVision",
+    "year": 2021,
+    "genres": [
+      "Sci-Fi",
+      "Drama"
+    ],
+    "runtimeMinutes": 35,
+    "status": "Finished",
+    "rating": 8,
+    "episodesSeen": 9,
+    "episodesTotal": 9,
+    "franchise": "Marvel",
+    "kind": "Series"
+  },
+  {
+    "id": "tt-0019",
+    "name": "Secret Invasion",
+    "year": 2023,
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "runtimeMinutes": 50,
+    "status": "Dropped",
+    "rating": 3,
+    "episodesSeen": 2,
+    "episodesTotal": 6,
+    "franchise": "Marvel",
+    "kind": "Series"
+  },
+  {
+    "id": "tt-0020",
+    "name": "Guardians of the Galaxy",
+    "year": 2014,
+    "genres": [
+      "Action",
+      "Comedy"
+    ],
+    "runtimeMinutes": 121,
+    "status": "Finished",
+    "rating": 8.5,
+    "franchise": "Marvel",
+    "kind": "Movie"
+  },
+  {
+    "id": "tt-0021",
+    "name": "The Mandalorian",
+    "year": 2019,
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "runtimeMinutes": 38,
+    "status": "Watching",
+    "episodesSeen": 16,
+    "episodesTotal": 24,
+    "franchise": "Star Wars",
+    "kind": "Series"
+  },
+  {
+    "id": "tt-0022",
+    "name": "Rogue One",
+    "year": 2016,
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "runtimeMinutes": 133,
+    "status": "Finished",
+    "rating": 8,
+    "franchise": "Star Wars",
+    "kind": "Movie"
+  },
+  {
+    "id": "tt-0023",
+    "name": "The Book of Boba Fett",
+    "year": 2021,
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "runtimeMinutes": 45,
+    "status": "Dropped",
+    "rating": 4,
+    "episodesSeen": 2,
+    "episodesTotal": 7,
+    "franchise": "Star Wars",
+    "kind": "Series"
+  },
+  {
+    "id": "tt-0024",
+    "name": "Obi-Wan Kenobi",
+    "year": 2022,
+    "genres": [
+      "Sci-Fi",
+      "Drama"
+    ],
+    "runtimeMinutes": 46,
+    "status": "Dropped",
+    "rating": 5,
+    "episodesSeen": 4,
+    "episodesTotal": 6,
+    "franchise": "Star Wars",
+    "kind": "Series"
+  },
+  {
+    "id": "tt-0025",
+    "name": "One Piece Film: Red",
+    "year": 2022,
+    "genres": [
+      "Action",
+      "Music"
+    ],
+    "runtimeMinutes": 115,
+    "status": "Planned",
+    "franchise": "One Piece",
+    "kind": "Movie"
+  },
+  {
+    "id": "tt-0026",
+    "name": "One Piece",
+    "year": 2023,
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "runtimeMinutes": 60,
+    "status": "Finished",
+    "rating": 7.5,
+    "episodesSeen": 8,
+    "episodesTotal": 8,
+    "franchise": "One Piece",
+    "kind": "Series"
+  },
+  {
+    "id": "tt-0027",
+    "name": "Fullmetal Alchemist: Brotherhood",
+    "year": 2009,
+    "genres": [
+      "Action",
+      "Fantasy"
+    ],
+    "runtimeMinutes": 24,
+    "status": "Watching",
+    "episodesSeen": 30,
+    "episodesTotal": 64,
+    "kind": "Series"
+  },
+  {
+    "id": "tt-0028",
+    "name": "Attack on Titan",
+    "year": 2013,
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "runtimeMinutes": 24,
+    "status": "Dropped",
+    "rating": 6,
+    "episodesSeen": 25,
+    "episodesTotal": 87,
+    "kind": "Series"
+  },
+  {
+    "id": "tt-0029",
+    "name": "Dune",
+    "year": 2021,
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "runtimeMinutes": 155,
+    "status": "Finished",
+    "rating": 8.5,
+    "kind": "Movie"
+  },
+  {
+    "id": "tt-0030",
+    "name": "Dune: Part Two",
+    "year": 2024,
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "runtimeMinutes": 166,
+    "status": "Planned",
+    "kind": "Movie"
+  },
+  {
+    "id": "tt-0031",
+    "name": "The Office",
+    "year": 2005,
+    "genres": [
+      "Comedy"
+    ],
+    "runtimeMinutes": 22,
+    "status": "Dropped",
+    "rating": 6,
+    "episodesSeen": 40,
+    "episodesTotal": 201,
+    "kind": "Series"
+  },
+  {
+    "id": "tt-0032",
+    "name": "Chernobyl",
+    "year": 2019,
+    "genres": [
+      "Drama",
+      "History"
+    ],
+    "runtimeMinutes": 65,
+    "status": "Planned",
+    "episodesSeen": 0,
+    "episodesTotal": 5,
+    "kind": "Series"
+  },
+  {
+    "id": "tt-0033",
+    "name": "Frieren: Beyond Journey\u0027s End",
+    "year": 2023,
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "runtimeMinutes": 24,
+    "status": "Watching",
+    "episodesSeen": 28,
+    "kind": "Series"
+  },
+  {
+    "id": "tt-0034",
+    "name": "Inception",
+    "year": 2010,
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "runtimeMinutes": 148,
+    "status": "Finished",
+    "rating": 9,
+    "kind": "Movie"
+  }
 ]

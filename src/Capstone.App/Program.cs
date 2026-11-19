@@ -1,5 +1,3 @@
-using System.Text.Json;
-using Capstone.Core.Json;
 using Capstone.Core.Model;
 using Capstone.Core.Queries;
 using Capstone.Core.Search;
@@ -7,15 +5,14 @@ using Capstone.Core.Storage;
 using Capstone.Core.Tracking;
 using Capstone.Core.Web;
 
-// Lab 02–07: load the watchlist from JSON, skip what's invalid, show what's left, search it, count the hours,
-// and answer five questions about it.
-// dotnet run --project src/Capstone.App                       → local file only
+// Lab 02–08: load the watchlist from data/watchlist.json, show it, search it,
+// count the hours, answer five questions about it, and remember what changed.
+// dotnet run --project src/Capstone.App                       → local files only
 // dotnet run --project src/Capstone.App -- --search "ghibli"  → only the matches (name, genres, franchise)
+// dotnet run --project src/Capstone.App -- --watch tt-0005    → one more episode of that series, saved
 // dotnet run --project src/Capstone.App -- --online           → also asks Jikan for one anime
 
 var watchlist = new Watchlist();
-var mapper = new TitleMapper();
-var path = Path.Combine(AppContext.BaseDirectory, "data", "watchlist.json");
 
 // Lab 06: subscribed before the load, or they would miss every title in the file.
 var hoursLeft = new HoursLeftCounter();
@@ -23,14 +20,45 @@ var log = new ActivityLog();
 watchlist.ItemAdded += hoursLeft.OnItemAdded;
 watchlist.ItemAdded += log.OnItemAdded;
 
-using (var doc = JsonDocument.Parse(File.ReadAllText(path)))
+// Lab 08: the list lives in data/watchlist.json and outlives the program: loaded here, saved after every change.
+// A broken file stops the app rather than quietly starting with an empty list.
+var savePath = DataFile();
+
+try
 {
-    foreach (var element in doc.RootElement.EnumerateArray())
+    // ReadAsync rather than LoadAsync: the titles go into *this* watchlist, so both subscribers hear them.
+    foreach (var title in await WatchlistFile.ReadAsync(savePath))
+        watchlist.Add(title);
+    Console.WriteLine($"Loaded {watchlist.Count} titles from {savePath}");
+}
+catch (InvalidDataException ex)
+{
+    Console.Error.WriteLine($"Can't read the watchlist: {ex.Message}");
+    Console.Error.WriteLine("Nothing was changed. Fix or move that file and run again.");
+    return 1;
+}
+
+// Lab 08: something worth saving. --watch tt-0005 sees one more episode of that series, and the save remembers it.
+var watchAt = Array.IndexOf(args, "--watch");
+if (watchAt >= 0 && watchAt + 1 < args.Length)
+{
+    switch (watchlist[args[watchAt + 1]])
     {
-        if (mapper.FromJson(element.GetRawText()) is { } title)
-            watchlist.Add(title);
-        else
-            Console.WriteLine($"skipped invalid entry: {element.GetRawText()}");
+        case Series { Progress.IsComplete: true } done:
+            Console.WriteLine($"{done.DisplayName} is already finished.");
+            break;
+        case Series series:
+            series.WatchEpisode();
+            await WatchlistFile.SaveAsync(watchlist, savePath);
+            Console.WriteLine(
+                $"Watched an episode of {series.DisplayName}: now {series.Progress}, {series.Status}. Saved.");
+            break;
+        case { } other:
+            Console.WriteLine($"{other.DisplayName} isn't a series; films don't have episodes.");
+            break;
+        default:
+            Console.WriteLine($"No title with Id '{args[watchAt + 1]}'.");
+            break;
     }
 }
 
@@ -48,7 +76,8 @@ foreach (var title in shown.OfType<Title>())
 
 // A franchise isn't a title and isn't in the watchlist, but it is IDescribable too: same call, different type.
 Console.WriteLine("Franchises:");
-foreach (IDescribable franchise in mapper.Franchises)
+// Read off the titles rather than the seed mapper: after the first run the titles come from the save file.
+foreach (IDescribable franchise in watchlist.OfType<Title>().Select(t => t.Franchise).OfType<Franchise>().Distinct())
     Console.WriteLine($"  {franchise.Describe()}");
 
 // Lab 06: one event, two subscribers, two different results.
@@ -102,4 +131,19 @@ if (args.Contains("--online"))
     {
         Console.WriteLine("Jikan took too long.");
     }
+}
+
+return 0;
+
+// The watchlist.json in the project folder, the one you see in the repo, not the copy the build puts in bin.
+// Walks up from bin/Debug/net9.0 until it finds Capstone.App.csproj. Run from anywhere else, the copy next to the app is used.
+static string DataFile()
+{
+    for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+    {
+        if (File.Exists(Path.Combine(dir.FullName, "Capstone.App.csproj")))
+            return Path.Combine(dir.FullName, "data", "watchlist.json");
+    }
+
+    return Path.Combine(AppContext.BaseDirectory, "data", "watchlist.json");
 }

@@ -77,6 +77,28 @@ public class TitleKindTests
     }
 
     [Fact]
+    public void Watching_the_last_episode_finishes_the_series()
+    {
+        var show = Show(11, 12, Status.Planned);
+
+        show.WatchEpisode();
+
+        Assert.Equal(new Progress(12, 12), show.Progress);
+        Assert.Equal(Status.Finished, show.Status);
+        Assert.Throws<InvalidOperationException>(show.WatchEpisode);
+    }
+
+    [Fact]
+    public void Watching_an_episode_of_a_planned_series_starts_it()
+    {
+        var show = Show(0, 12, Status.Planned);
+
+        show.WatchEpisode();
+
+        Assert.Equal(Status.Watching, show.Status);
+    }
+
+    [Fact]
     public void A_title_is_found_by_its_exact_display_name_only()
     {
         var watchlist = new Watchlist();

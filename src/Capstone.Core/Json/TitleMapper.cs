@@ -7,7 +7,8 @@ namespace Capstone.Core.Json;
 
 public sealed class TitleMapper : IItemMapper
 {
-    private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web)
+    // Shared with WatchlistFile, so one title written alone and a whole list written at once look the same.
+    internal static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web)
     {
         Converters = { new JsonStringEnumConverter() },
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
@@ -43,55 +44,72 @@ public sealed class TitleMapper : IItemMapper
         return dto is null ? null : FromDto(dto);
     }
 
-    // On disk the kind is implied: a series has episodes, a film doesn't.
+    // On disk every row says which kind it is. Progress alone would do for two kinds, but a third kind
+    // (Anime, Documentary) would have nothing to tell it apart, and guessing is how a series comes back a film.
     public static TitleDto ToDto(Title t)
     {
+        ArgumentNullException.ThrowIfNull(t);
         var progress = (t as Series)?.Progress;
         return new(t.Id, t.Name, t.Year, [.. t.Genres], t.RuntimeMinutes, t.Status, t.Rating,
-            progress?.Seen, progress?.Total, t.Franchise?.Name);
+            progress?.Seen, progress?.Total, t.Franchise?.Name, KindOf(t), t.Franchise?.Studio);
     }
+
+    private static string KindOf(Title t) => t switch
+    {
+        Movie => nameof(Movie),
+        Series => nameof(Series),
+        _ => throw new ArgumentException($"No row shape for a {t.GetType().Name} yet.", nameof(t)),
+    };
 
     /// <summary>Null when the DTO is missing something a title cannot exist without.</summary>
     public Title? FromDto(TitleDto dto)
     {
+        ArgumentNullException.ThrowIfNull(dto);
         if (string.IsNullOrWhiteSpace(dto.Id)) return null;
         if (string.IsNullOrWhiteSpace(dto.Name)) return null;
         if (dto.Year is not { } year || year is < 1888 or > 2100) return null;
         if (dto.RuntimeMinutes is <= 0) return null;
         if (dto.Rating is < 0 or > 10) return null;
+        if (dto.Status is { } status && !Enum.IsDefined(status)) return null; // "status": 42 is not a status
 
-        // A series has episodes seen; a total without it would be a film with an episode count.
-        Progress? progress = null;
-        if (dto.EpisodesSeen is { } seen)
-        {
-            if (seen < 0 || dto.EpisodesTotal is < 1 || seen > dto.EpisodesTotal) return null;
-            progress = new Progress(seen, dto.EpisodesTotal);
-        }
-        else if (dto.EpisodesTotal is not null)
-        {
-            return null;
-        }
+        // No kind written down (a hand-edited seed file): episodes seen means a series, nothing means a film.
+        var kind = dto.Kind?.Trim() ?? (dto.EpisodesSeen is null ? nameof(Movie) : nameof(Series));
 
-        Title title = progress is null
-            ? new Movie
+        Title title;
+        if (kind.Equals(nameof(Movie), StringComparison.OrdinalIgnoreCase))
+        {
+            // A film with an episode count is a mistake, not a film.
+            if (dto.EpisodesSeen is not null || dto.EpisodesTotal is not null) return null;
+            title = new Movie
             {
                 Id = dto.Id, Name = dto.Name, Year = year, Genres = dto.Genres ?? [],
                 RuntimeMinutes = dto.RuntimeMinutes, Status = dto.Status ?? Status.Planned, Rating = dto.Rating,
-            }
-            : new Series
-            {
-                Id = dto.Id, Name = dto.Name, Year = year, Genres = dto.Genres ?? [],
-                RuntimeMinutes = dto.RuntimeMinutes, Status = dto.Status ?? Status.Planned, Rating = dto.Rating,
-                Progress = progress,
             };
+        }
+        else if (kind.Equals(nameof(Series), StringComparison.OrdinalIgnoreCase))
+        {
+            // Every series has progress; a total without episodes seen is half a record.
+            if (dto.EpisodesSeen is not { } seen) return null;
+            if (seen < 0 || dto.EpisodesTotal is < 1 || seen > dto.EpisodesTotal) return null;
+            title = new Series
+            {
+                Id = dto.Id, Name = dto.Name, Year = year, Genres = dto.Genres ?? [],
+                RuntimeMinutes = dto.RuntimeMinutes, Status = dto.Status ?? Status.Planned, Rating = dto.Rating,
+                Progress = new Progress(seen, dto.EpisodesTotal),
+            };
+        }
+        else
+        {
+            return null; // a kind we don't know
+        }
 
         if (!string.IsNullOrWhiteSpace(dto.Franchise))
-            title.JoinFranchise(FranchiseNamed(dto.Franchise));
+            title.JoinFranchise(FranchiseNamed(dto.Franchise, dto.FranchiseStudio));
 
         return title;
     }
 
-    private Franchise FranchiseNamed(string name)
+    private Franchise FranchiseNamed(string name, string? studio)
     {
         name = name.Trim();
         if (!_franchises.TryGetValue(name, out var franchise))
@@ -100,6 +118,8 @@ public sealed class TitleMapper : IItemMapper
             _franchises.Add(name, franchise);
         }
 
+        // The first row that knows the studio fills it in; the setter turns blanks into null.
+        franchise.Studio ??= studio;
         return franchise;
     }
 }
