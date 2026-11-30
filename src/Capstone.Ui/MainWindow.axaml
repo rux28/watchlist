@@ -1,0 +1,82 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Capstone.Core.ViewModels"
+        xmlns:m="using:Capstone.Core.Model"
+        x:Class="Capstone.Ui.MainWindow"
+        x:DataType="vm:WatchlistViewModel"
+        Title="Watchlist" Width="1100" Height="650">
+
+    <!-- Everything here is a binding to WatchlistViewModel. No logic in the window: the code-behind stays empty. -->
+    <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="2*,3*" Margin="12">
+
+        <!-- Row 0, left: search (name, genre or franchise) and the status filter. -->
+        <DockPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,8">
+            <ComboBox DockPanel.Dock="Right" Width="120" Margin="8,0,0,0"
+                      ItemsSource="{Binding StatusChoices}"
+                      SelectedItem="{Binding StatusFilter, Mode=TwoWay}" />
+            <TextBox Text="{Binding Filter, Mode=TwoWay}" PlaceholderText="Search name, genre or franchise" />
+        </DockPanel>
+
+        <!-- Row 0, right: the buttons. -->
+        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Spacing="8"
+                    HorizontalAlignment="Right" Margin="0,0,0,8">
+            <Button Content="Watch episode" Command="{Binding WatchEpisodeCommand}" />
+            <Button Content="Delete" Command="{Binding RemoveCommand}" />
+        </StackPanel>
+
+        <!-- Row 1, left: the list. Each row is a title: its name, and its status underneath. -->
+        <ListBox Grid.Row="1" Grid.Column="0" Margin="0,0,12,0"
+                 ItemsSource="{Binding Items}"
+                 SelectedItem="{Binding Selected, Mode=TwoWay}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="m:Title">
+                    <StackPanel>
+                        <TextBlock Text="{Binding DisplayName}" />
+                        <TextBlock Text="{Binding Status}" FontSize="12" Opacity="0.6" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Row 1, right: the selected title, the numbers, and what happened. -->
+        <TabControl Grid.Row="1" Grid.Column="1">
+            <TabItem Header="Details">
+                <StackPanel Spacing="8" Margin="0,8,0,0">
+                    <TextBlock Text="{Binding Details}" TextWrapping="Wrap" />
+                    <!-- Only a series has progress. -->
+                    <StackPanel Spacing="4" IsVisible="{Binding IsSeries}">
+                        <ProgressBar Minimum="0" Maximum="100" Value="{Binding ProgressPercent}" Height="12" />
+                        <TextBlock Text="{Binding ProgressText}" />
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Five questions">
+                <!-- One button per question. Each one hands its name to AskCommand; the answer appears underneath. -->
+                <DockPanel Margin="0,8,0,0">
+                    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                        <Button Content="Hours left" Command="{Binding AskCommand}" CommandParameter="hours" Margin="0,0,8,8" />
+                        <Button Content="Most dropped genre" Command="{Binding AskCommand}" CommandParameter="genre" Margin="0,0,8,8" />
+                        <Button Content="Rating per franchise" Command="{Binding AskCommand}" CommandParameter="franchise" Margin="0,0,8,8" />
+                        <Button Content="Dropped before halfway" Command="{Binding AskCommand}" CommandParameter="halfway" Margin="0,0,8,8" />
+                        <Button Content="Longest finished film" Command="{Binding AskCommand}" CommandParameter="longest" Margin="0,0,8,8" />
+                        <Button Content="Overview" Command="{Binding AskCommand}" CommandParameter="overview" Margin="0,0,8,8" />
+                    </WrapPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="{Binding Question}" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <ScrollViewer>
+                        <TextBlock Text="{Binding Answer}" TextWrapping="Wrap" />
+                    </ScrollViewer>
+                </DockPanel>
+            </TabItem>
+            <TabItem Header="Activity">
+                <ListBox ItemsSource="{Binding Activity}" Margin="0,8,0,0" />
+            </TabItem>
+        </TabControl>
+
+        <!-- Row 2: the status bar. -->
+        <DockPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,8,0,0">
+            <TextBlock DockPanel.Dock="Left" Margin="0,0,16,0"
+                       Text="{Binding Count, StringFormat='{}{0} showing'}" />
+            <TextBlock Text="{Binding Message}" TextTrimming="CharacterEllipsis" Opacity="0.7" />
+        </DockPanel>
+    </Grid>
+</Window>

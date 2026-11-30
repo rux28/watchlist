@@ -14,8 +14,12 @@ public static class ItemSearch
     {
         ArgumentNullException.ThrowIfNull(store);
         matcher ??= SearchMatcher.Create();
-        return [.. store.All().Where(item => matcher.Matches(SearchText(item), query))];
+        return [.. store.All().Where(item => Matches(item, query, matcher))];
     }
+
+    /// <summary>One item against the query, by the same rule as <see cref="Find"/>. The window's search box uses it too.</summary>
+    public static bool Matches(IItem item, string query, SearchMatcher matcher) =>
+        matcher.Matches(SearchText(item), query);
 
     private static string SearchText(IItem item) => item switch
     {
