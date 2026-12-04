@@ -1,0 +1,33 @@
+# Put CAPSTONE_KEY=<the same key as your user secret> in a .env file next to this one (.env is gitignored).
+@host = http://localhost:5080
+@key = {{$dotenv CAPSTONE_KEY}}
+
+### Everything on the list
+GET {{host}}/items
+
+### One title
+GET {{host}}/items/tt-0001
+
+### Add a series — 401 without the key, 201 with it
+POST {{host}}/items
+Content-Type: application/json
+X-Api-Key: {{key}}
+
+{ "id": "tt-0900", "name": "Frieren", "year": 2023, "genres": ["Fantasy"], "status": "Watching", "episodesSeen": 10, "episodesTotal": 28, "kind": "Series" }
+
+### Same id again — 409
+POST {{host}}/items
+Content-Type: application/json
+X-Api-Key: {{key}}
+
+{ "id": "tt-0900", "name": "Frieren", "year": 2023, "episodesSeen": 0, "episodesTotal": 28, "kind": "Series" }
+
+### Without the key — 401
+POST {{host}}/items
+Content-Type: application/json
+
+{ "id": "tt-0901", "name": "Dune", "year": 2021, "runtimeMinutes": 155, "kind": "Movie" }
+
+### Remove it — 204, then 404
+DELETE {{host}}/items/tt-0900
+X-Api-Key: {{key}}

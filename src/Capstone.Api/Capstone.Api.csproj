@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Lab 10: the third front end. HTTP in, Capstone.Core underneath. -->
+  <PropertyGroup>
+    <!-- The key lives in user secrets on your machine: dotnet user-secrets set "Capstone:ApiKey" "…" -->
+    <UserSecretsId>capstone-watchlist-api</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Capstone.Core\Capstone.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The same seed list the console app uses, so a friend sees what you're watching. -->
+    <None Include="..\Capstone.App\data\watchlist.json" Link="data\watchlist.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
